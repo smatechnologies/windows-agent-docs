@@ -159,9 +159,11 @@ To stop the agent service, complete the following steps:
 
 ### Stop the JORS service
 
+Complete this procedure only if the instance is running a version earlier than 26.0. In those versions, JORS runs as a separate service for each instance.
+
 To stop the JORS service, complete the following steps:
 
-1. In the **Services** list, select the JORS Service.
+1. In the **Services** list, select the JORS service for the instance.
 2. Use menu path: **Action \> Stop**.
 3. Confirm the service **Status** is **Stopped**.
 4. Close the **Services** window.

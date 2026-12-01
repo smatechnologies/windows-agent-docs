@@ -20,7 +20,7 @@ MSLSAM.ini is the Windows Agent configuration file. It contains all settings tha
 
 * Configure the OpCon server address, port numbers, and TLS settings
 * Set logging levels, archive retention, and output file directories
-* Define job execution behavior including timeout, kill handling, and capture options
+* Define how jobs run, including timeout, kill handling, and capture options
 
 :::note
 The Configuration Directory is based on where you installed your programs. For more information, refer to [File Locations](https://help.smatechnologies.com/opcon/core/file-locations) in the **Concepts** online help.
@@ -29,18 +29,18 @@ The Configuration Directory is based on where you installed your programs. For m
 ## When to use
 
 - When configuring the agent for the first time after installation to connect it to the OpCon server.
-- When changing port numbers, TLS settings, logging behavior, or job execution options without reinstalling the agent.
+- When changing port numbers, TLS settings, logging behavior, or job run options without reinstalling the agent.
 
 ## Benefits
 
 - The agent detects changes to MSLSAM.ini automatically, so most settings take effect on the next service restart without requiring reinstallation.
-- All agent behavior is controlled from a single file, reducing the number of places to check when troubleshooting communication or job execution issues.
+- All agent behavior is controlled from a single file, reducing the number of places to check when troubleshooting communication or job run issues.
 
 The following settings are critical to the operation of the agent with OpCon:
 
 - **MaximumNumberOfJobs**: This value determines the maximum number of jobs the agent is allowed to process concurrently.
 - **SocketNumberToSAM**: This value is used for communication between the agent and SMANetCom. The value for this setting and the value for the Socket Number on the Machines screen must match.
-- **JORSSocket**: This value defines the socket number through which the JORS Service communicates. The value for this setting and the value for the JORS Port Number in Advanced Machine Properties must match.
+- **JORSSocket**: This value defines the socket number through which the agent service receives job output requests. The value for this setting and the value for the JORS Port Number in Advanced Machine Properties must match.
 - **SmaftServerSocket**: This value defines the socket number through which the SMAFT Agent communicates. The value for this setting and the value for the File Transfer Port Number in Advanced Machine Properties must match.
 
 ## Modify the MSLSAM.ini file
@@ -102,7 +102,7 @@ Enter all alphabetic TCP/IP parameter values in uppercase. The agent service doe
 
 ## Process creation parameters
 
-The table contains the process settings involved in the execution of Windows Agent jobs.
+The table contains the process settings involved in running Windows Agent jobs.
 
 :::caution
 Enter all process creation parameter values in uppercase. The agent service cannot start if the values are in lowercase.
@@ -138,7 +138,7 @@ The table contains settings for configuring JORS for job output retrieval.
 
 | [JORS Settings] | Default | Dynamic | Required | Description |
 |---|---|---|---|---|
-| JORSSocket | 3110 | N | Y | Defines the socket number through which the JORS Service communicates. This number must match the JORS Port Number defined in the Advanced Machine Settings under Communication Settings. If there are multiple agent instances installed on one machine, each instance's JORS Service must have a unique port. For an up-to-date list of unused ports, refer to the Internet Assigned Numbers Authority at www.iana.org. |
+| JORSSocket | 3110 | N | Y | Defines the socket number through which the agent service receives job output requests. This number must match the JORS Port Number defined in the Advanced Machine Settings under Communication Settings. If there are multiple agent instances installed on one machine, each instance must have a unique JORS port. For an up-to-date list of unused ports, refer to the Internet Assigned Numbers Authority at www.iana.org. |
 | MaxJorsFileSize | 65536 | N | N | Indicates the maximum size of a job output file that will be retrieved for viewing in OpCon. If the output file is larger than MaxJorsFileSize, it will be truncated while viewing. The minimum and default value is 65536 bytes (64K) and the maximum value is 52428800 bytes (50MB). |
 | LogComposition | MIX | N | N | Only applies when a job output file larger than MaxJorsFileSize is being viewed. `START` presents MaxJorsFileSize bytes from the start of the file. `END` presents MaxJorsFileSize bytes at the end of the file. `MIX` presents half from the start and half from the end. |
 

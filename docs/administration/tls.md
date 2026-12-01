@@ -61,7 +61,7 @@ To configure TLS using a certificate from a trusted Certificate Authority, compl
 
 1. Import the certificate to the trusted root certificate store as a machine certificate on any agent servers to be encrypted with TLS.
 2. Set `UseSecureSocket` to `True` and enter the `TLSCertificateSerial` number. The certificate serial number can be found in the **Properties** of the installed certificate.
-3. Restart the **SMA OpCon Agent for Microsoft** and **SMA OpCon JORS for Microsoft** services in Windows.
+3. Restart the **SMA OpCon Agent for Microsoft** service in Windows.
 4. Select the machine to configure from the **Select Machine** list.
 5. Select **Open Advanced Settings Panel** under **Advanced Settings**.
 6. Select **Use TLS for Scheduling Communications**.

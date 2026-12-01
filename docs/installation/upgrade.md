@@ -43,8 +43,8 @@ To confirm no jobs are running before upgrading, complete the following steps:
 1. Select **Machines Status** under the **Operation** topic. The **Machines Status** screen displays.
 2. Confirm the number of running jobs is **0** for the Windows machine.
 3. If running jobs exist, contact the OpCon administrator to determine whether to:
-   - Wait for the processes to end **— or —**
-   - Kill the processes on the Windows side. For more information, refer to [Kill command](../advanced-features/kill.md).
+   - Wait for the jobs to end **— or —**
+   - Kill the jobs on the Windows side. For more information, refer to [Kill command](../advanced-features/kill.md).
 4. Repeat step 3 until the **Machines Status** screen indicates **Running Jobs** of **0/\<max\>**.
 5. Right-click the machine and select **Stop Communication** from the menu.
 
@@ -60,6 +60,8 @@ To stop the agent service, complete the following steps:
 6. Confirm the service **Status** is **Stopped**.
 
 ## Stop the JORS service
+
+Complete this procedure only if you are upgrading from a version earlier than 26.0. In those versions, JORS runs as a separate service. The upgrade to 26.0 removes the JORS service and combines JORS into the agent service.
 
 To stop the JORS service, complete the following steps:
 
@@ -129,7 +131,7 @@ To resume communication with the agent after upgrade, complete the following ste
 
 ## Exception handling
 
-**Upgrade installer cannot replace service files** — One or both agent services are still running, causing file-in-use conflicts. Stop both the SMA OpCon Agent for Microsoft and SMA OpCon JORS for Microsoft services and confirm all running jobs have completed before running the installer again.
+**Upgrade installer cannot replace service files** — The agent service is still running, causing file-in-use conflicts. Stop the SMA OpCon Agent for Microsoft service (and, when upgrading from a version earlier than 26.0, the SMA OpCon JORS for Microsoft service) and confirm all running jobs have completed before running the installer again.
 
 **Agent service fails to start after upgrade** — The service was configured to run as a domain user and the password was not re-entered or was entered incorrectly during the upgrade. Open Service Control Manager, locate the agent service, select the Log On tab, and re-enter the correct password.
 
@@ -141,7 +143,7 @@ To resume communication with the agent after upgrade, complete the following ste
 After upgrading, a `NewMSLSAM.ini` file is placed in the first instance's configuration directory. Compare it with your existing MSLSAM.ini and copy any new settings that apply to your environment.
 
 **Why must I stop all running jobs before upgrading?**  
-Stopping jobs before the upgrade ensures they are not interrupted mid-execution and that the service files can be cleanly replaced without file-in-use conflicts.
+Stopping jobs before the upgrade ensures they are not interrupted while running and that the service files can be cleanly replaced without file-in-use conflicts.
 
 ## Glossary
 

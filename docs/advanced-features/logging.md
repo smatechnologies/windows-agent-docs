@@ -24,14 +24,14 @@ The Windows Agent and its supporting components write several log files to recor
 
 ## When to use
 
-- When troubleshooting agent startup failures, job execution problems, or communication issues with the OpCon server.
+- When troubleshooting agent startup failures, job run problems, or communication issues with the OpCon server.
 - When diagnosing JORS output retrieval failures or file transfer errors using the component-specific log files.
 - When enabling trace logging temporarily to capture detailed diagnostic information for support.
 
 ## Benefits
 
 - Log files are automatically archived when they reach maximum size, preventing disk fill while maintaining a rolling history of agent activity.
-- Each agent component writes to its own log file, making it straightforward to isolate whether a problem is in the agent, JORS, or SMAFT.
+- Each agent component writes to its own log file, making it straightforward to isolate whether a problem is in the agent, JORS, or SMAFT. JORS runs inside the agent service but still writes to its own log file.
 
 :::note
 The Output Directory was configured during the installation. For more information, refer to [File Locations](https://help.smatechnologies.com/opcon/core/file-locations) in the **Concepts** online help.
@@ -43,7 +43,7 @@ The log files include:
 - **MSLSAMTrace.log**: If tracing is activated, the agent writes detailed messages to the MSLSAMTrace.log file.
 - **SMAFTAgent.log**: The SMAFTAgent writes processing information to the SMAFTAgent.log file.
 - **SMAFTAgentTrace.log**: If tracing is activated, the SMAFTAgent writes detailed messages to the SMAFTAgentTrace.log file.
-- **MSJORS.log**: The MSJORS service writes processing information to the MSJORS.log file. This information includes job output requests and file transfer requests.
+- **MSJORS.log**: JORS writes processing information to the MSJORS.log file. This information includes job output requests and file transfer requests.
 
 When log files reach a user-configured maximum size, the agent archives them. The `<Output Directory>\MSLSAM\Log\Archives\` folder is the location of all archived log files.
 
