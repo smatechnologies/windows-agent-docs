@@ -16,7 +16,7 @@ tags:
 
 ## What is it?
 
-The Windows Agent includes components that support the SMA File Transfer feature. Both `MSJORS.exe` and `SMAFTAgent.exe` play a role in the file transfer process. Supported SMA File Transfer features include:
+The Windows Agent includes components that support the SMA File Transfer feature. The **SMA OpCon Agent for Microsoft** service handles file transfer requests, and starts `SMAFTAgent.exe` to transfer the files. Supported SMA File Transfer features include:
 
 - Start the file transfer from either the source or destination
 - Use wildcard characters to transfer multiple files at the same time
@@ -42,14 +42,14 @@ To enable file transfer for the Windows Agent, complete the following steps:
 
 1. Configure the `JORSSocket` parameter in the JORS Settings section of the MSLSAM.ini file. For more information, refer to [JORS settings](../administration/configuration.md#jors-settings).
 2. Configure the `SmaftServerSocket` parameter in the SMAFT Settings section of the MSLSAM.ini file. For more information, refer to [SMAFT settings](../administration/configuration.md#smaft-settings).
-3. Confirm that the **SMA OpCon Agent for Microsoft** and **SMA OpCon JORS for Microsoft** services are running. For more information, refer to [Start the agent](../administration/manage-lsam.md#start-the-agent).
+3. Confirm that the **SMA OpCon Agent for Microsoft** service is running. For more information, refer to [Start the agent](../administration/manage-lsam.md#start-the-agent).
 4. In Enterprise Manager, configure the settings for the machine to match the MSLSAM.ini file.
    - For procedures, refer to [Configuring Advanced Machine Parameters and Properties](https://help.smatechnologies.com/opcon/core/Files/UI/Enterprise-Manager/Configuring-Advanced-Machine-Properties) in the **Enterprise Manager** online help.
    - For details on the settings to change, refer to the [Advanced Machine Configuration](https://help.smatechnologies.com/opcon/core/objects/machines#advanced-machine-configuration) section in the **Concepts** online help:
      - **JORS Port Number** under [Communication Settings](https://help.smatechnologies.com/opcon/core/objects/machines#communication-settings)
      - All settings under [File Transfer Settings](https://help.smatechnologies.com/opcon/core/objects/machines#file-transfer-settings)
 
-File transfer is enabled and ready to use when the services are running and the machine settings match the MSLSAM.ini configuration.
+File transfer is enabled and ready to use when the agent service is running and the machine settings match the MSLSAM.ini configuration.
 
 ## Configuration options
 
@@ -63,16 +63,16 @@ The following MSLSAM.ini settings configure SMA File Transfer. For complete sett
 
 ## Exception handling
 
-**File transfer jobs fail to start or remain in a waiting state** — One or both required services are not running. Confirm that both the SMA OpCon Agent for Microsoft and SMA OpCon JORS for Microsoft services are running. File transfer requires both services to be active simultaneously.
+**File transfer jobs fail to start or remain in a waiting state** — The agent service is not running. Confirm that the SMA OpCon Agent for Microsoft service is running.
 
-**File transfer jobs fail with a connection error** — The port numbers in MSLSAM.ini do not match the values in OpCon Advanced Machine Settings. Verify that `SmaftServerSocket` matches the non-TLS File Transfer Port Number and that `JORSSocket` matches the JORS Port Number in OpCon. Restart the services after correcting any mismatch.
+**File transfer jobs fail with a connection error** — The port numbers in MSLSAM.ini do not match the values in OpCon Advanced Machine Settings. Verify that `SmaftServerSocket` matches the non-TLS File Transfer Port Number and that `JORSSocket` matches the JORS Port Number in OpCon. Restart the agent service after correcting any mismatch.
 
 **TLS file transfers fail** — The firewall on the Windows machine is blocking the port configured in `TlsSmaftServerSocket`. Ensure the configured TLS file transfer port is open for inbound and outbound traffic on any firewall between the agent machine and the OpCon server.
 
 ## FAQs
 
-**Do both MSJORS and SMAFTAgent need to be running for file transfer to work?**  
-Yes. Both the SMA OpCon Agent for Microsoft and SMA OpCon JORS for Microsoft services must be running to support SMA File Transfer.
+**Which services need to be running for file transfer to work?**  
+Only the SMA OpCon Agent for Microsoft service. Starting with version 26.0, the agent service handles both job output retrieval and SMA File Transfer, so there is no separate JORS service to start.
 
 **Must the port numbers in MSLSAM.ini match the values configured in OpCon?**  
 Yes. The `JORSSocket` value must match the JORS Port Number, and the `SmaftServerSocket` value must match the File Transfer Port Number configured in Advanced Machine Settings in OpCon. A mismatch will prevent file transfer jobs from functioning.
@@ -84,4 +84,4 @@ Yes. Starting the transfer from either the source machine or the destination mac
 
 **SMAFT (SMA File Transfer)** — The SMA Technologies protocol used to transfer files between OpCon-managed machines as part of a scheduled workflow.
 
-**SMAFTAgent** — The Windows service component (`SMAFTAgent.exe`) on the agent machine that handles SMA File Transfer operations.
+**SMAFTAgent** — The program (`SMAFTAgent.exe`) that the agent service starts on the agent machine to transfer files for SMA File Transfer jobs.
