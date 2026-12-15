@@ -23,11 +23,11 @@ This page lists changes for each Windows Agent release. Each entry is prefixed w
 
 ### What's new
 
-:eight_spoked_asterisk: **OCAG-1167**: Added automatic TLS certificate management for the Windows Agent. Agents can now request, receive, and renew their own TLS certificates automatically, with certificate policy configured centrally from Solution Manager.
+:eight_spoked_asterisk: **OCAG-1167**: Added automatic TLS certificate management for the Windows Agent. Agents can now request, receive, and renew their own TLS certificates automatically, with certificate policy configured centrally from Solution Manager. Refer to [Automatic Certificate Management for Agents](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Automatic-Certificate-Management).
 
-:eight_spoked_asterisk: **OCAG-1247**: Combined the Job Output Retrieval System (JORS) into the Windows Agent service. The separate JORS service is removed during the upgrade, and the agent service now handles both job output retrieval and SMAFT. The Windows Agent also runs on .NET 10 now, which simplifies installation and makes agent restarts faster and more reliable.
+:eight_spoked_asterisk: **OCAG-1247**: Combined the Job Output Retrieval System (JORS) into the Windows Agent service. The separate JORS service is removed during the upgrade, and the agent service now handles both job output retrieval and SMAFT. The Windows Agent also runs on .NET 10 now, which simplifies installation and makes agent restarts faster and more reliable. Refer to [Windows Agent .NET Update](https://help.smatechnologies.com/opcon/core/installation/windows-agent-dotnet-update).
 
-:eight_spoked_asterisk: **OCAG-1323**: Added the ability to remotely upgrade the Windows Agent directly from Solution Manager, without needing to run the installer manually on the agent machine.
+:eight_spoked_asterisk: **OCAG-1323**: Added the ability to remotely upgrade the Windows Agent directly from Solution Manager, without needing to run the installer manually on the agent machine. Refer to [Remote Agent Upgrades](https://help.smatechnologies.com/opcon/core/Files/UI/Solution-Manager/Remote-Agent-Upgrades).
 
 ## 25
 
